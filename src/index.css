@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --toss-blue: #3182f6;
+  --toss-blue-dark: #1b64da;
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --text: #191f28;
+  --text-secondary: #8b95a1;
+  --border: #e5e8eb;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.4s ease-out; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
