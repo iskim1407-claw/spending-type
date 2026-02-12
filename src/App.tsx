@@ -200,34 +200,48 @@ function ResultScreen({
       {/* Shareable card */}
       <div
         ref={resultRef}
-        className="rounded-3xl overflow-hidden shadow-lg mb-6"
-        style={{ background: "white" }}
+        className="rounded-3xl overflow-hidden shadow-xl mb-6"
+        style={{
+          background: `linear-gradient(135deg, ${result.color}22 0%, ${result.color}08 100%)`,
+          border: `1px solid ${result.color}20`,
+        }}
       >
-        {/* Header gradient */}
-        <div
-          className={`bg-gradient-to-br ${result.bgGradient} p-8 text-center text-white`}
-        >
-          <div className="text-6xl mb-3">{result.emoji}</div>
-          <div className="text-sm opacity-80 mb-1">{result.code}</div>
-          <h2 className="text-2xl font-bold mb-1">{result.name}</h2>
-          <p className="text-sm opacity-90">{result.title}</p>
+        {/* Top section */}
+        <div className="pt-8 pb-4 px-6 text-center">
+          <div
+            className="w-20 h-20 mx-auto mb-4 rounded-2xl flex items-center justify-center text-4xl"
+            style={{ background: `${result.color}18` }}
+          >
+            {result.emoji}
+          </div>
+          <div
+            className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 tracking-wider"
+            style={{ background: `${result.color}15`, color: result.color }}
+          >
+            {result.code}
+          </div>
+          <h2 className="text-2xl font-bold mb-1" style={{ color: result.color }}>
+            {result.name}
+          </h2>
+          <p className="text-sm text-[var(--text-secondary)]">{result.title}</p>
         </div>
 
-        {/* Content */}
-        <div className="p-6">
-          <p className="text-sm text-[var(--text)] leading-relaxed mb-5">
+        {/* Description */}
+        <div className="px-6 pb-4">
+          <p className="text-sm text-[var(--text)] leading-relaxed text-center">
             {result.description}
           </p>
+        </div>
 
-          <div className="mb-4">
-            <h3 className="text-xs font-semibold text-[var(--text-secondary)] mb-2">
-              ✅ 강점
-            </h3>
+        {/* Strengths & Weaknesses */}
+        <div className="px-6 pb-4 space-y-3">
+          <div className="bg-white/80 rounded-2xl p-4">
+            <div className="text-xs font-semibold text-green-600 mb-2">✅ 강점</div>
             <div className="flex flex-wrap gap-2">
               {result.strengths.map((s, i) => (
                 <span
                   key={i}
-                  className="text-xs px-3 py-1 rounded-full bg-green-50 text-green-700"
+                  className="text-xs px-3 py-1.5 rounded-full bg-green-50 text-green-700 font-medium"
                 >
                   {s}
                 </span>
@@ -235,29 +249,44 @@ function ResultScreen({
             </div>
           </div>
 
-          <div className="mb-4">
-            <h3 className="text-xs font-semibold text-[var(--text-secondary)] mb-2">
-              ⚠️ 주의
-            </h3>
+          <div className="bg-white/80 rounded-2xl p-4">
+            <div className="text-xs font-semibold text-amber-600 mb-2">⚠️ 주의</div>
             <div className="flex flex-wrap gap-2">
               {result.weaknesses.map((w, i) => (
                 <span
                   key={i}
-                  className="text-xs px-3 py-1 rounded-full bg-red-50 text-red-600"
+                  className="text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 font-medium"
                 >
                   {w}
                 </span>
               ))}
             </div>
           </div>
+        </div>
 
-          <div className="p-4 rounded-2xl bg-blue-50 text-sm">
-            <span className="font-semibold text-[var(--toss-blue)]">💡 꿀팁</span>
-            <p className="mt-1 text-[var(--text)] leading-relaxed">{result.tip}</p>
+        {/* Tip */}
+        <div className="px-6 pb-4">
+          <div
+            className="p-4 rounded-2xl text-sm"
+            style={{ background: `${result.color}10` }}
+          >
+            <span className="font-bold" style={{ color: result.color }}>
+              💡 꿀팁
+            </span>
+            <p className="mt-1.5 text-[var(--text)] leading-relaxed">{result.tip}</p>
           </div>
+        </div>
 
-          <div className="mt-4 text-center text-xs text-[var(--text-secondary)]">
-            닮은 유명인: {result.celebrity} | 소비 성향 테스트
+        {/* Footer */}
+        <div className="px-6 pb-6 text-center">
+          <div className="text-xs text-[var(--text-secondary)]">
+            닮은 유명인: <span className="font-medium">{result.celebrity}</span>
+          </div>
+          <div
+            className="mt-2 text-[10px] font-semibold tracking-wide"
+            style={{ color: `${result.color}80` }}
+          >
+            소비 성향 테스트
           </div>
         </div>
       </div>
@@ -266,9 +295,8 @@ function ResultScreen({
       <div className="space-y-3">
         <button
           onClick={onShare}
-          className="w-full py-4 rounded-2xl text-white font-semibold
-                     bg-[var(--toss-blue)] active:bg-[var(--toss-blue-dark)]
-                     transition-colors"
+          className="w-full py-4 rounded-2xl text-white font-semibold transition-colors"
+          style={{ background: result.color }}
         >
           결과 공유하기 📤
         </button>
